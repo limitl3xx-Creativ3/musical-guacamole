@@ -4,6 +4,8 @@
 **Milestone:** CAMBRIDGE_INIT_1 — WXT browser extension foundation
 **Status:** ✅ Implemented — build + tests pass
 **Date:** 2026-11-26
+**GitHub:** https://github.com/limitl3xx-Creativ3/musical-guacamole
+**Tags:** v1.0.0-milestone1, v2.0.0-milestone2
 
 ---
 

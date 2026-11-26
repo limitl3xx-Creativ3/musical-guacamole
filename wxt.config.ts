@@ -8,7 +8,7 @@ export default defineConfig({
     name: 'Cambridge Capture',
     version: '0.1.0',
     description:
-      'Cambridge Initialization Milestone 1 — Camera and tab capture extension with React dashboard.',
+      'Cambridge Capture — Camera, tab & native (AGY) capture dashboard with React UI and Zustand state management.',
     permissions: ['tabs', 'tabCapture', 'storage'],
     host_permissions: ['<all_urls>'],
     action: {
