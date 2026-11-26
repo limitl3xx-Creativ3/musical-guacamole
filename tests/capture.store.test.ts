@@ -1,7 +1,7 @@
 /**
- * Tests for the Zustand capture store.
+ * Tests for the Zustand capture store — Firefox/Lemur edition.
  *
- * Chrome extension APIs (chrome.storage, chrome.tabs) and the MediaDevices
+ * Firefox extension APIs (browser.storage, browser.tabs) and the MediaDevices
  * API are mocked so the store logic can be exercised without a real browser
  * extension host. No camera/tab capture is faked as "available" — mocks only
  * provide the plumbing the store depends on; availability results come from
@@ -11,9 +11,9 @@
 import { useCaptureStore } from '@/stores/capture';
 import { CaptureErrorCode } from '@/lib/protocol';
 
-// ---- chrome.storage.local mock ----
+// ---- browser.storage.local mock ----
 const storage = new Map<string, unknown>();
-const chromeStorage = {
+const browserStorage = {
   local: {
     get: async (keys: string | string[]) => {
       const list = Array.isArray(keys) ? keys : [keys];
@@ -27,14 +27,12 @@ const chromeStorage = {
   },
 };
 
-// ---- chrome.* mock ----
-(globalThis as any).chrome = {
-  storage: chromeStorage,
+// ---- browser.* mock ----
+(globalThis as any).browser = {
+  storage: browserStorage,
   tabs: {
     query: async () => [],
-  },
-  tabCapture: {
-    capture: async () => {},
+    captureVisibleTab: async () => 'data:image/png;base64,test',
   },
   runtime: { lastError: undefined },
 };
@@ -67,6 +65,7 @@ describe('Capture store', () => {
         sourceId: null,
         streamId: null,
         stream: null,
+        tabSnapshot: null,
         consentGranted: false,
         error: null,
         startedAt: null,
@@ -86,7 +85,7 @@ describe('Capture store', () => {
     await store.getState().grantConsent();
     const s = getStore();
     expect(s.state.consentGranted).toBe(true);
-    const persisted = await chromeStorage.local.get('cambridge_consent');
+    const persisted = await browserStorage.local.get('cambridge_consent');
     expect((persisted as any)['cambridge_consent'].granted).toBe(true);
   });
 
@@ -149,8 +148,8 @@ describe('Capture store', () => {
     expect(getStore().state.error).toBeNull();
   });
 
-  it('discoverTabs populates tabs from chrome.tabs.query', async () => {
-    (globalThis as any).chrome.tabs.query = async () => [
+  it('discoverTabs populates tabs from browser.tabs.query', async () => {
+    (globalThis as any).browser.tabs.query = async () => [
       { id: 7, title: 'T', url: 'https://example.com', active: true },
     ];
     await useCaptureStore.getState().discoverTabs();

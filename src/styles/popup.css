@@ -1,6 +1,7 @@
 /*
- * Cambridge Capture — Premium dark liquid-glass interface.
- * Neon sky-blue accents (#38bdf8). Responsive desktop dashboard.
+ * Cambridge Capture — Firefox/Lemur edition.
+ * Dark liquid-glass interface, neon sky-blue accents (#38bdf8).
+ * Mobile-first, touch-friendly for Android (Lemur/Firefox).
  */
 
 :root {
@@ -32,6 +33,7 @@ body,
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, sans-serif;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 #root {
@@ -81,15 +83,15 @@ body,
   display: flex;
   flex-direction: column;
   height: 100%;
-  gap: 16px;
-  padding: 24px;
+  gap: 12px;
+  padding: 16px;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand {
@@ -99,14 +101,10 @@ body,
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(
-    135deg,
-    var(--accent),
-    #2563eb
-  );
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #2563eb);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -115,7 +113,7 @@ body,
 }
 
 .brand h1 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
@@ -123,14 +121,14 @@ body,
 
 .brand span {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .status-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.85rem;
+  gap: 8px;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
@@ -138,7 +136,7 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid var(--panel-border);
@@ -173,30 +171,30 @@ body,
 .main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 12px;
   min-height: 0;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 700px) {
   .main {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px;
+  gap: 10px;
+  padding: 16px;
 }
 
 .panel h2 {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin: 0 0 8px 0;
+  margin: 0 0 10px 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -207,7 +205,7 @@ body,
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px;
+  padding: 16px;
   background: rgba(179, 89, 8, 0.12);
   border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: var(--radius);
@@ -232,7 +230,7 @@ body,
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
-  max-height: 34vh;
+  max-height: 30vh;
 }
 
 .source-item {
@@ -240,12 +238,13 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 14px 16px;
   border: 1px solid var(--panel-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(15, 23, 42, 0.4);
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  min-height: 56px; /* touch-friendly */
 }
 
 .source-item:hover {
@@ -267,7 +266,7 @@ body,
 }
 
 .source-name {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -283,12 +282,12 @@ body,
 }
 
 .source-badge {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
   background: rgba(15, 23, 42, 0.6);
   color: var(--text-muted);
   border: 1px solid var(--panel-border);
@@ -336,6 +335,7 @@ body,
   position: relative;
   display: grid;
   place-items: center;
+  min-height: 200px;
 }
 
 .video-frame video {
@@ -343,6 +343,15 @@ body,
   height: 100%;
   object-fit: contain;
   background: #000;
+  display: block;
+}
+
+.video-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  display: block;
 }
 
 .placeholder {
@@ -367,7 +376,7 @@ body,
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid var(--success);
@@ -400,7 +409,7 @@ body,
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px 18px;
+  padding: 14px 16px;
   border-top: 1px solid var(--panel-border);
   background: var(--panel);
 }
@@ -416,14 +425,16 @@ body,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
-  border-radius: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
   border: 1px solid transparent;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
+  min-height: 52px; /* touch-friendly */
+  touch-action: manipulation;
 }
 
 .btn:disabled {
@@ -472,7 +483,7 @@ body,
 }
 
 .btn-icon {
-  padding: 10px;
+  padding: 12px;
 }
 
 .flex-1 {
@@ -484,8 +495,8 @@ body,
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
   background: rgba(248, 113, 113, 0.12);
   border: 1px solid rgba(248, 113, 113, 0.3);
   color: var(--text);
@@ -517,17 +528,17 @@ body,
   color: var(--text);
 }
 
-/* ---------- Buttons row alignment ---------- */
+/* ---------- Actions ---------- */
 .actions {
   display: flex;
   gap: 10px;
   margin-top: 6px;
 }
 
-/* Small screens */
+/* Mobile */
 @media (max-width: 600px) {
   .dashboard {
-    padding: 14px;
+    padding: 12px;
   }
   .control-row {
     flex-direction: column;
@@ -535,5 +546,11 @@ body,
   .btn {
     width: 100%;
     justify-content: center;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .video-frame {
+    min-height: 180px;
   }
 }

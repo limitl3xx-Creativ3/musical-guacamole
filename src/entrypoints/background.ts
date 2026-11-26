@@ -1,19 +1,16 @@
 /**
- * Cambridge Capture — Background service worker (Manifest V3).
+ * Cambridge Capture — Background service worker (Manifest V3, Firefox/Lemur).
  *
- * Responsibilities:
- *   - Handle extension install lifecycle (seed consent record).
- *   - Serve capture-state queries from popup / content scripts via runtime
- *     messaging, reading consent + session state from chrome.storage.
- *   - Long-lived coordination (no MediaStreams live here — streams are owned
- *     by the popup context so they can bind to <video> for live preview).
+ * Firefox/Lemur does not support chrome.tabCapture. Instead we use
+ * browser.tabs.captureVisibleTab() which captures the currently active tab.
+ * Native messaging (AGY host) is NOT supported on Firefox for Android, so
+ * native capture is gracefully unavailable on this platform.
  */
 
 import { defineBackground } from 'wxt/utils/define-background';
-import type { CaptureMessage, CaptureState, StateReplyMessage } from '@/lib/protocol';
-import { STORAGE_KEYS } from '@/lib/protocol';
+import type { StateReplyMessage } from '@/lib/protocol';
 
-const CONSENT_KEY = STORAGE_KEYS.CONSENT;
+const CONSENT_KEY = 'cambridge_consent';
 
 type ConsentRecord = {
   granted: boolean;
@@ -21,29 +18,24 @@ type ConsentRecord = {
   revokedAt: number | null;
 };
 
-/** Read persisted capture state from chrome.storage.local. */
-async function readPersistedState(): Promise<CaptureState> {
-  const result = (await chrome.storage.local.get([
+/** Read persisted capture state from browser.storage.local. */
+async function readPersistedState() {
+  const result = (await browser.storage.local.get([
     CONSENT_KEY,
-    STORAGE_KEYS.STATE,
   ])) as Record<string, unknown>;
   const consent = result[CONSENT_KEY] as ConsentRecord | undefined;
   const granted = Boolean(consent?.granted);
-  const persisted = result[STORAGE_KEYS.STATE] as
-    | Partial<CaptureState>
-    | undefined;
   return {
     sessionId: null,
     isCapturing: false,
     sourceType: null,
     sourceId: null,
     streamId: null,
+    stream: null,
+    tabSnapshot: null,
     error: null,
     startedAt: null,
-    ...persisted,
     consentGranted: granted, // consent is authoritative
-    stream: null, // streams are never persisted across contexts
-    nativeHandle: null, // native handles are host-side only
   };
 }
 
@@ -54,8 +46,8 @@ async function handleQueryState(): Promise<StateReplyMessage> {
 }
 
 export default defineBackground(() => {
-  chrome.runtime.onInstalled.addListener(({ reason }) => {
-    void chrome.storage.local.set({
+  browser.runtime.onInstalled.addListener(({ reason }) => {
+    void browser.storage.local.set({
       [CONSENT_KEY]: {
         granted: false,
         grantedAt: null,
@@ -65,7 +57,7 @@ export default defineBackground(() => {
     console.log('[Cambridge Capture] installed', reason);
   });
 
-  chrome.runtime.onMessage.addListener((message: CaptureMessage) => {
+  browser.runtime.onMessage.addListener((message) => {
     if (message.type === 'QUERY_STATE') {
       void handleQueryState();
       return true; // keep channel open for async response

@@ -8,12 +8,12 @@
   },
   "packageManager": "bun@1.4.5",
   "scripts": {
-    "dev": "wxt",
-    "build": "wxt build",
+    "dev": "wxt --browser firefox",
+    "build": "wxt build --browser firefox",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "zip": "wxt zip"
+    "zip": "wxt zip --browser firefox"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

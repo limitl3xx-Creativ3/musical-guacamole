@@ -21,6 +21,5 @@ declare module '#imports' {
   export { ConsentBanner } from '../src/components/ConsentBanner';
   export { Dashboard } from '../src/components/Dashboard';
   export { LivePreview } from '../src/components/LivePreview';
-  export { NativeDeviceSelector } from '../src/components/NativeDeviceSelector';
   export { TabDiscovery } from '../src/components/TabDiscovery';
 }

@@ -1,11 +1,14 @@
 /**
- * Dashboard — top-level React UI for Cambridge Capture.
+ * Dashboard — top-level React UI for Cambridge Capture (Firefox/Lemur).
  *
  * Layout:
  *   - ConsentBanner (gate — capture is disabled until consent is granted)
- *   - Left column: Tab discovery + Camera source selector + Native device selector
+ *   - Left column: Tab discovery + Camera source selector
  *   - Right column: Live preview
  *   - Bottom: Start / stop capture controls + error banner
+ *
+ * Mobile-first: touch-friendly buttons, stacked layout on small screens,
+ * responsive grid on desktop.
  */
 
 import { useState } from 'react';
@@ -13,7 +16,6 @@ import { useCaptureStore } from '@/stores/capture';
 import { ConsentBanner } from './ConsentBanner';
 import { CameraSourceSelector } from './CameraSourceSelector';
 import { TabDiscovery } from './TabDiscovery';
-import { NativeDeviceSelector } from './NativeDeviceSelector';
 import { LivePreview } from './LivePreview';
 
 export function Dashboard() {
@@ -22,53 +24,28 @@ export function Dashboard() {
     clearError,
     startCapture,
     stopCapture,
-    startNativeCapture,
-    stopNativeCapture,
     cameraSources,
     tabs,
-    nativeDevices,
-    nativeHostAvailable,
-    isEnumeratingNativeDevices,
-    discoverNativeDevices,
   } = useCaptureStore();
   const { error } = state;
 
   const [selectedTabId, setSelectedTabId] = useState<number | null>(null);
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
-  const [selectedNativeDeviceId, setSelectedNativeDeviceId] =
-    useState<string | null>(null);
-  const [captureMode, setCaptureMode] = useState<'tab' | 'camera' | 'native' | null>(
+  const [captureMode, setCaptureMode] = useState<'tab' | 'camera' | null>(
     null,
   );
 
   const isCameraSelected = selectedDeviceId !== null;
   const isTabSelected = selectedTabId !== null;
-  const isNativeSelected = selectedNativeDeviceId !== null;
   const canStart =
     state.consentGranted &&
     !state.isCapturing &&
     captureMode !== null &&
     ((captureMode === 'camera' && isCameraSelected) ||
-      (captureMode === 'tab' && isTabSelected) ||
-      (captureMode === 'native' && isNativeSelected && nativeHostAvailable));
+      (captureMode === 'tab' && isTabSelected));
 
   const handleStart = async () => {
     if (!captureMode) return;
-    if (captureMode === 'native') {
-      const device = nativeDevices.find((d) => d.deviceId === selectedNativeDeviceId);
-      if (!device) return;
-      try {
-        await startNativeCapture({
-          sourceType: device.kind === 'videoinput' ? 'camera' : 'desktop',
-          sourceId: device.deviceId,
-          video: device.kind === 'videoinput',
-          audio: device.kind === 'audioinput',
-        });
-      } catch {
-        // startNativeCapture already records the error in state.
-      }
-      return;
-    }
     let sourceId: string;
     if (captureMode === 'camera') {
       if (!selectedDeviceId) return;
@@ -95,7 +72,7 @@ export function Dashboard() {
           <div className="brand-mark">C</div>
           <div>
             <h1>Cambridge Capture</h1>
-            <span>Camera, tab &amp; native capture</span>
+            <span>Camera &amp; tab capture</span>
           </div>
         </div>
         <div className="status-row">
@@ -106,10 +83,6 @@ export function Dashboard() {
           <span className="status-pill">
             <span className={`dot ${state.consentGranted ? 'on' : 'off'}`}></span>
             {state.consentGranted ? 'Consent granted' : 'Consent required'}
-          </span>
-          <span className="status-pill">
-            <span className={`dot ${nativeHostAvailable ? 'on' : 'off'}`}></span>
-            {nativeHostAvailable ? 'AGY host ready' : 'AGY host offline'}
           </span>
         </div>
       </header>
@@ -139,16 +112,6 @@ export function Dashboard() {
             onSelect={(id) => setSelectedDeviceId(id)}
           />
         </div>
-        <div className="panel glass" style={{ display: 'contents' }}>
-          <NativeDeviceSelector
-            devices={nativeDevices}
-            isEnumerating={isEnumeratingNativeDevices}
-            hostAvailable={nativeHostAvailable}
-            selectedDeviceId={selectedNativeDeviceId}
-            onSelect={(id) => setSelectedNativeDeviceId(id)}
-            onDiscover={() => void discoverNativeDevices()}
-          />
-        </div>
         <LivePreview />
       </div>
 
@@ -161,7 +124,7 @@ export function Dashboard() {
             disabled={state.isCapturing}
             onClick={() => setCaptureMode('tab')}
           >
-            Capture tab
+            Capture tab (snapshot)
           </button>
           <button
             className={`btn ${
@@ -170,16 +133,7 @@ export function Dashboard() {
             disabled={state.isCapturing}
             onClick={() => setCaptureMode('camera')}
           >
-            Capture camera
-          </button>
-          <button
-            className={`btn ${
-              captureMode === 'native' ? 'btn-primary' : 'btn-outline'
-            } flex-1`}
-            disabled={state.isCapturing || !nativeHostAvailable}
-            onClick={() => setCaptureMode('native')}
-          >
-            Capture native (AGY)
+            Capture camera (live)
           </button>
         </div>
 
@@ -194,13 +148,7 @@ export function Dashboard() {
           <button
             className="btn btn-outline flex-1"
             disabled={!state.isCapturing}
-            onClick={() => {
-              if (state.sourceType === 'native' && state.nativeHandle) {
-                void stopNativeCapture(state.nativeHandle.captureId);
-              } else {
-                void stopCapture();
-              }
-            }}
+            onClick={() => void stopCapture()}
           >
             Stop
           </button>
@@ -214,8 +162,6 @@ export function Dashboard() {
                 ? `camera (${cameraSources.find((c) => c.deviceId === state.sourceId)?.label || state.sourceId})`
                 : state.sourceType === 'tab'
                 ? `tab ${state.sourceId}`
-                : state.sourceType === 'native'
-                ? `native (${nativeDevices.find((d) => d.deviceId === state.sourceId)?.label || state.sourceId})`
                 : captureMode
                 ? `ready: ${captureMode}`
                 : 'none'}
