@@ -2,20 +2,40 @@
   "name": "odd-vantage",
   "version": "0.1.0",
   "private": true,
-  "description": "ApolloT3ch.inc — AI-powered sports intelligence and prediction platform",
+  "description": "ApolloT3ch.inc — Cambridge Initialization: WXT browser extension (camera/tab capture dashboard)",
   "engines": {
     "node": ">=24.0.0 <25.0.0"
   },
   "packageManager": "bun@1.4.5",
   "scripts": {
-    "dev": "echo 'ODD-VANTAGE dev server placeholder'",
-    "build": "echo 'ODD-VANTAGE build placeholder'",
-    "test": "echo 'ODD-VANTAGE test placeholder'",
-    "lint": "echo 'ODD-VANTAGE lint placeholder'"
+    "dev": "wxt",
+    "build": "wxt build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "zip": "wxt zip"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/chrome": "^0.3.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "apollo": {
     "project": "ODD-VANTAGE",
     "workspace": "Termux Android ARM64",
-    "priority": 1
+    "priority": 1,
+    "milestone": "CAMBRIDGE_INIT_1"
   }
 }
