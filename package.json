@@ -1,0 +1,21 @@
+{
+  "name": "odd-vantage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ApolloT3ch.inc — AI-powered sports intelligence and prediction platform",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "echo 'ODD-VANTAGE dev server placeholder'",
+    "build": "echo 'ODD-VANTAGE build placeholder'",
+    "test": "echo 'ODD-VANTAGE test placeholder'",
+    "lint": "echo 'ODD-VANTAGE lint placeholder'"
+  },
+  "apollo": {
+    "project": "ODD-VANTAGE",
+    "workspace": "Termux Android ARM64",
+    "priority": 1
+  }
+}
