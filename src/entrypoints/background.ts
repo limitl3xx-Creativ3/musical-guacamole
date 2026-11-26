@@ -43,6 +43,7 @@ async function readPersistedState(): Promise<CaptureState> {
     ...persisted,
     consentGranted: granted, // consent is authoritative
     stream: null, // streams are never persisted across contexts
+    nativeHandle: null, // native handles are host-side only
   };
 }
 

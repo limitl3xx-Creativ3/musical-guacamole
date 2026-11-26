@@ -8,6 +8,7 @@ declare global {
   const InvalidMatchPattern: typeof import('wxt/utils/match-patterns').InvalidMatchPattern
   const LivePreview: typeof import('/data/data/com.termux/files/home/projects/odd-vantage/src/components/LivePreview').LivePreview
   const MatchPattern: typeof import('wxt/utils/match-patterns').MatchPattern
+  const NativeDeviceSelector: typeof import('/data/data/com.termux/files/home/projects/odd-vantage/src/components/NativeDeviceSelector').NativeDeviceSelector
   const TabDiscovery: typeof import('/data/data/com.termux/files/home/projects/odd-vantage/src/components/TabDiscovery').TabDiscovery
   const browser: typeof import('wxt/browser').browser
   const createIframeUi: typeof import('wxt/utils/content-script-ui/iframe').createIframeUi
